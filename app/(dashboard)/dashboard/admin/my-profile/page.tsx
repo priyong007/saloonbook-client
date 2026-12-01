@@ -1,11 +1,5 @@
-import React from 'react';
+import { ProfilePageContent } from "@/components/profile/profile-form"
 
-const MyProfilePage = () => {
-    return (
-        <div>
-            <h2>my profile admin</h2>
-        </div>
-    );
-};
-
-export default MyProfilePage;
+export default function MyProfilePage() {
+  return <ProfilePageContent dashboardLabel="Admin Dashboard" />
+}
