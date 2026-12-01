@@ -11,16 +11,15 @@ export const auth = betterAuth({
         minPasswordLength: 6,
     },
 
-    //     user: {
-    //     additionalFields: {
-    //         role: {
-    //             type: ["customer", "admin"],
-    //             required: false,
-    //             input: true,
-    //             defaultValue: "customer",
-    //         },
-    //     },
-    // },
+    user: {
+        additionalFields: {
+            phoneNumber: {
+                type: "string",
+                required: false,
+                input: true,
+            },
+        },
+    },
 
      socialProviders: {
         google: { 
