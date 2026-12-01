@@ -21,7 +21,18 @@ return users;
 // const users = await res.json()
 // return users
 }
-console.log(getUsers())
+
+export const getCustomerCount = async () => {
+    const result = await auth.api.listUsers({
+        query: {
+            filterField: "role",
+            filterValue: "customer",
+        },
+        headers: await headers(),
+    })
+
+    return result.total
+}
 
 export const getUserPremiumById = async (userId: string) => {
     const response = await fetch(`${BASE_URL}/users/${userId}/premium`)
