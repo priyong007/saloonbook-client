@@ -8,7 +8,7 @@ export function HomeBanner() {
   return (
     <section
       aria-labelledby="home-banner-heading"
-      className="relative isolate flex min-h-[34rem] items-center overflow-hidden bg-neutral-900 sm:min-h-[36rem] lg:min-h-[40rem]"
+      className="relative isolate flex min-h-136 items-center overflow-hidden bg-neutral-900 sm:min-h-144 lg:min-h-160"
     >
       <Image
         src="/images/salon-hero.jpg"
@@ -20,11 +20,11 @@ export function HomeBanner() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25"
+        className="absolute inset-0 bg-linear-to-r from-black/85 via-black/60 to-black/25"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
+        className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent"
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
