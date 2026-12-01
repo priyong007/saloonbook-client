@@ -1,3 +1,5 @@
+'use server'
+import { authFetch } from "../core/server"
 
 
 
@@ -8,19 +10,21 @@ const BASE_URL =
 export const getMyAppointments = async (userId: string) => {
   try {
     const url = `${BASE_URL}/my-appointments?userId=${encodeURIComponent(userId)}`
-
+console.log(url, 'url')
     console.log("Fetching appointments:", url)
+    
+    const res = await authFetch(url)
+    // const response = await fetch(url, {
+    //   method: "GET",
+    //   cache: "no-store",
+    // })
 
-    const response = await fetch(url, {
-      method: "GET",
-      cache: "no-store",
-    })
-
-    const data = await response.json()
+    
+    const data = await res.json()
 
     console.log("Appointment API Response:", data)
 
-    if (!response.ok) {
+    if (!res.ok) {
       throw new Error(data.message || "Failed to fetch appointments")
     }
 
@@ -30,6 +34,30 @@ export const getMyAppointments = async (userId: string) => {
     throw error
   }
 }
+
+
+
+//start
+export const getAdminAppointments = async () => {
+  try {
+    const url = `${BASE_URL}/admin/appointments`
+
+    const res = await authFetch(url)
+    const data = await res.json()
+
+    if (!res.ok) {
+      throw new Error(data.message || "Failed to fetch admin appointments")
+    }
+
+    return data
+  } catch (error) {
+    console.error("getAdminAppointments error:", error)
+    throw error
+  }
+}
+
+
+// end
 
 export const getMyAppointmentsCount = async (userId: string) => {
   try {

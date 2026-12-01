@@ -1,6 +1,6 @@
 
 import AppointmentTable from "@/components/appointmentTable/appointment-table";
-import { getMyAppointments } from "@/lib/api/appointment";
+import { getAdminAppointments, } from "@/lib/api/appointment";
 import { getSession } from "@/lib/core/server";
 import { redirect } from "next/navigation";
 
@@ -15,8 +15,7 @@ export default async function AdminAppointmentsPage() {
     redirect("/");
   }
 
-  const data = await getMyAppointments(session.user.id);
-
+  const data = await getAdminAppointments();
   if (!data.success) {
     return <p>Failed to load appointments.</p>;
   }

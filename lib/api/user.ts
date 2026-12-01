@@ -17,7 +17,11 @@ export const getUsers = async () => {
     headers: await headers(),
 });
 return users;
+// const res = await fetch(`${BASE_URL}/users`)
+// const users = await res.json()
+// return users
 }
+console.log(getUsers())
 
 export const getUserPremiumById = async (userId: string) => {
     const response = await fetch(`${BASE_URL}/users/${userId}/premium`)

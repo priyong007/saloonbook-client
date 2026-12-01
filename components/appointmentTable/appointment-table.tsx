@@ -1,4 +1,7 @@
+"use client"
 
+import { useState } from "react"
+import { toast } from "sonner"
 interface Appointment {
   _id: string;
   userId?: string;
@@ -26,7 +29,45 @@ interface Props {
 export default function AppointmentTable({
   appointments,
 }: Props) {
-  return (
+
+  const [approvingId, setApprovingId] = useState<string | null>(null)
+
+  const handleApprove = async (appointmentId: string) => {
+  try {
+    setApprovingId(appointmentId)
+
+    const response = await fetch(
+      `http://localhost:5000/appointments/${appointmentId}/approve`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    )
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to approve appointment")
+    }
+
+    toast.success("Appointment approved successfully!")
+
+    window.location.reload()
+
+  } catch (error) {
+    toast.error(
+      error instanceof Error
+        ? error.message
+        : "Something went wrong"
+    )
+  } finally {
+    setApprovingId(null)
+  }
+}
+
+  return  (
     <div className="overflow-x-auto rounded-lg border">
       <table className="w-full min-w-900px text-sm">
         <thead className="bg-muted">
@@ -38,6 +79,7 @@ export default function AppointmentTable({
             <th className="p-4 text-left">Price</th>
             <th className="p-4 text-left">Payment</th>
             <th className="p-4 text-left">Status</th>
+            <th className="p-4 text-left">Action</th>
           </tr>
         </thead>
 
@@ -106,6 +148,28 @@ export default function AppointmentTable({
                   {appointment.status || "pending"}
                 </span>
               </td>
+
+              {/* Action */}
+<td className="p-4">
+  {(appointment.appointmentStatus ?? appointment.status ?? "pending") === "pending" && (
+    <button
+      type="button"
+      onClick={() => handleApprove(appointment._id)}
+      disabled={approvingId === appointment._id}
+      className="rounded-lg bg-green-600 px-3 py-2 text-xs font-medium text-white hover:bg-green-700 disabled:opacity-50"
+    >
+      {approvingId === appointment._id
+        ? "Approving..."
+        : "Approve"}
+    </button>
+  )}
+
+  {(appointment.appointmentStatus ?? appointment.status) === "confirmed" && (
+    <span className="text-xs font-medium text-green-600">
+      Approved
+    </span>
+  )}
+</td>
             </tr>
           ))}
 

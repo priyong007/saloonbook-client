@@ -40,7 +40,10 @@ export default function RootLayout({
       )}
     >
       <body>
-        <ThemeProvider>
+        <ThemeProvider attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange>
           <div className="flex min-h-svh flex-col">
             {/* <SiteHeader /> */}
             <main className="flex-1">

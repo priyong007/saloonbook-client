@@ -43,7 +43,7 @@ const menuItemByRole: Record<UserRole, MenuItem[]> = {
   customer: [
     {
       name: "Overview",
-      url: "/dashboard",
+      url: "/dashboard/customer/overview",
       icon: LayoutDashboard,
     },
     {
@@ -67,7 +67,7 @@ const menuItemByRole: Record<UserRole, MenuItem[]> = {
   admin: [
     {
       name: "Overview",
-      url: "/dashboard",
+      url: "/dashboard/admin/overview",
       icon: LayoutDashboard,
     },
     {

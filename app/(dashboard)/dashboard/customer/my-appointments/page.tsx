@@ -3,7 +3,7 @@
 
 import React, { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+// import { useRouter } from "next/navigation"
 import {
   CalendarDays,
   Clock,
@@ -45,12 +45,13 @@ const filters = [
 ]
 
 const MyAppointmentsPage = () => {
-  const router = useRouter()
+  // const router = useRouter()
 
   const { data: session, isPending } = authClient.useSession()
 
   const [appointments, setAppointments] = useState<Appointment[]>([])
   const [loading, setLoading] = useState(true)
+  
   const [activeFilter, setActiveFilter] = useState("all")
   const [error, setError] = useState("")
   const [cancellingId, setCancellingId] = useState<string | null>(null)
@@ -181,19 +182,21 @@ const handleCancelAppointment = async (appointment: Appointment) => {
 }
 
   // Payment navigation
-  const handlePayment = (appointment: Appointment) => {
-    const status = getAppointmentStatus(appointment)
-    const paymentStatus = getPaymentStatus(appointment)
 
-    if (status !== "confirmed" || paymentStatus !== "unpaid") {
-      toast.error("This appointment is not eligible for payment.")
-      return
-    }
 
-    router.push(
-      `/dashboard/payment?appointmentId=${encodeURIComponent(appointment._id)}`
-    )
-  }
+  // const handlePayment = (appointment: Appointment) => {
+  //   const status = getAppointmentStatus(appointment)
+  //   const paymentStatus = getPaymentStatus(appointment)
+
+  //   if (status !== "confirmed" || paymentStatus !== "unpaid") {
+  //     toast.error("This appointment is not eligible for payment.")
+  //     return
+  //   }
+
+  //   router.push(
+  //     `/dashboard/payment?appointmentId=${encodeURIComponent(appointment._id)}`
+  //   )
+  // }
 
   // Date formatting
   const formatDate = (date: string) => {
@@ -472,54 +475,53 @@ const handleCancelAppointment = async (appointment: Appointment) => {
                     </div>
 
                     {/* Actions */}
-                    <div className="flex flex-wrap items-center gap-2 border-t border-gray-100 pt-3 sm:col-span-2 xl:col-span-1 xl:border-0 xl:pt-0">
-                      <Link
-                        href={`/payment`}
-                        className="inline-flex items-center gap-1.5 rounded-sm border border-gray-200 px-3 py-2 text-sm font-medium whitespace-nowrap text-purple-700 transition hover:bg-gray-50"
-                      >
-                        {/* <Eye size={15} /> */}
-                        Pay Now
-                      </Link>
+                    
+<div className="flex flex-wrap items-center gap-2 border-t border-gray-100 pt-3 sm:col-span-2 xl:col-span-1 xl:border-0 xl:pt-0">
 
-                      {canCancel && (
-                        <button
-                          type="button"
-                          disabled={cancellingId === appointment._id}
-                          onClick={() => handleCancelAppointment(appointment)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-sm font-medium whitespace-nowrap text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                          {cancellingId === appointment._id ? (
-                            <Loader2 size={15} className="animate-spin" />
-                          ) : (
-                            <XCircle size={15} />
-                          )}
-                          Cancel
-                        </button>
-                      )}
+  {/* Pay Now Button */}
+  {canPay && (
+    <Link
+      href={`/payment?appointmentId=${encodeURIComponent(appointment._id)}`}
+      className="inline-flex items-center gap-1.5 rounded-lg bg-[#693c4b] px-3 py-2 text-sm font-medium whitespace-nowrap text-white transition hover:bg-[#512d39]"
+    >
+      <CreditCard size={15} />
+      Pay Now
+    </Link>
+  )}
 
-                      {canPay && (
-                        <button
-                          type="button"
-                          onClick={() => handlePayment(appointment)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#693c4b] px-3 py-2 text-sm font-medium whitespace-nowrap text-white transition hover:bg-[#512d39]"
-                        >
-                          <CreditCard size={15} />
-                          Pay Now
-                        </button>
-                      )}
+  {/* Cancel Button */}
+  {canCancel && (
+    <button
+      type="button"
+      disabled={cancellingId === appointment._id}
+      onClick={() => handleCancelAppointment(appointment)}
+      className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-sm font-medium whitespace-nowrap text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+    >
+      {cancellingId === appointment._id ? (
+        <Loader2 size={15} className="animate-spin" />
+      ) : (
+        <XCircle size={15} />
+      )}
+      Cancel
+    </button>
+  )}
 
-                      {status === "confirmed" && paymentStatus === "paid" && (
-                        <span className="rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium whitespace-nowrap text-emerald-700">
-                          Payment Completed
-                        </span>
-                      )}
+  {/* Payment Completed */}
+  {status === "confirmed" && paymentStatus === "paid" && (
+    <span className="rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium whitespace-nowrap text-emerald-700">
+      Payment Completed
+    </span>
+  )}
 
-                      {status === "cancelled" && (
-                        <span className="rounded-lg bg-gray-100 px-3 py-2 text-xs font-medium whitespace-nowrap text-gray-500">
-                          Appointment Cancelled
-                        </span>
-                      )}
-                    </div>
+  {/* Cancelled */}
+  {status === "cancelled" && (
+    <span className="rounded-lg bg-gray-100 px-3 py-2 text-xs font-medium whitespace-nowrap text-gray-500">
+      Appointment Cancelled
+    </span>
+  )}
+
+</div>
+
                   </div>
 
                   {/* Requested Date */}
