@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -16,14 +15,13 @@ type BrowseServicesClientProps = {
   services: Service[]
 }
 
-export function BrowseServicesClient({
-  services,
-}: BrowseServicesClientProps) {
+export function BrowseServicesClient({ services }: BrowseServicesClientProps) {
   const searchParams = useSearchParams()
 
   const [filters, setFilters] = React.useState<ServiceFilterValues>({
     ...DEFAULT_SERVICE_FILTERS,
     search: searchParams.get("name") || "",
+    category: searchParams.get("category") || "all",
   })
 
   const categories = React.useMemo(
@@ -41,10 +39,7 @@ export function BrowseServicesClient({
     }))
   }
 
-  function handleFilterChange(
-    key: keyof ServiceFilterValues,
-    value: string
-  ) {
+  function handleFilterChange(key: keyof ServiceFilterValues, value: string) {
     setFilters((previous) => ({
       ...previous,
       [key]: value,

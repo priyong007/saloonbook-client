@@ -14,6 +14,7 @@ export default async function BrowseServicesPage({
 }: {
   searchParams: Promise<{
     name?: string
+    category?: string
     duration?: string
   }>
 }) {
@@ -28,11 +29,15 @@ export default async function BrowseServicesPage({
       ? service.name.toLowerCase().includes(params.name.toLowerCase())
       : true
 
+    const matchCategory = params.category
+      ? service.category === params.category
+      : true
+
     const matchDuration = params.duration
       ? service.duration === Number(params.duration)
       : true
 
-    return matchName && matchDuration
+    return matchName && matchCategory && matchDuration
   })
 
   return (
